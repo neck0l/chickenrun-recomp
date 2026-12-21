@@ -29,7 +29,8 @@ const require = createRequire(import.meta.url);
 const tracker = require(resolve(docsDir, "app.js"));
 const data = JSON.parse(readFileSync(dataPath, "utf8"));
 
-let html = readFileSync(indexPath, "utf8");
+// Work in LF so Windows checkouts (core.autocrlf) only rewrite real content changes.
+let html = readFileSync(indexPath, "utf8").replace(/\r\n/g, "\n");
 let updated = 0;
 let missing = 0;
 

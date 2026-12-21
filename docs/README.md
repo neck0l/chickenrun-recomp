@@ -18,8 +18,8 @@ No build step, no external fonts, no CDNs, no analytics, no cookies.
 ## Preview locally
 
 ```powershell
-# Option A: static server (live tracker.json fetch)
-python -m http.server 8765 --bind 127.0.0.1 --directory E:\chickenrun_recomp\docs
+# Option A: static server (live tracker.json fetch), run from the repository root
+python -m http.server 8765 --bind 127.0.0.1 --directory docs
 # open http://127.0.0.1:8765/
 
 # Option B: just open docs\index.html in a browser (file://)
