@@ -7,8 +7,8 @@ This package contains NO game disc image, NO retail BIOS image and NO
 generated game code. You need:
 
   * Your own legal dump of Chicken Run (USA, SLUS-01304), as a .cue + .bin
-    pair or a .chd image. The Track 01 SHA-1 must be
-    3e5ff2ca9fd62c33817ec909d502137d59bcebe9.
+    pair (convert .chd to CUE/BIN first, e.g. chdman extractcd). The Track 01
+    SHA-1 must be 3e5ff2ca9fd62c33817ec909d502137d59bcebe9.
   * Optionally your own SCPH-5501 (USA v3.0) BIOS dump. The bundled
     open-source OpenBIOS backend also boots the game to the title screen,
     menus, intro cutscene and gameplay start on the tested route.

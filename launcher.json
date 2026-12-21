@@ -1,0 +1,92 @@
+{
+  "schema": "chickenrun-recomp-launcher-v1",
+  "project": "Chicken Run Recompiled",
+  "version": "0.1.1",
+  "game": {
+    "title": "Chicken Run",
+    "serial": "SLUS-01304",
+    "region": "USA",
+    "revision": "Original",
+    "system": "PS1"
+  },
+  "executable": {
+    "name": "ChickenRunRecomp.exe",
+    "platform": "windows-x64",
+    "release_package": "ChickenRunRecomp-0.1.1-windows-x64.zip",
+    "source_build_output": "build/release/ChickenRunRecomp.exe"
+  },
+  "disc": {
+    "required": true,
+    "formats": ["cue+bin"],
+    "layout": "single Mode 2/2352 data track (237,737 sectors)",
+    "serial": "SLUS-01304",
+    "size_bytes": 559157424,
+    "md5": "d9cc861c639ed4c9d80e7f41f7670a2f",
+    "sha1": "3e5ff2ca9fd62c33817ec909d502137d59bcebe9",
+    "sha256": "2564c9fd492a8faaeafc525e0dcd7806669a5bd74fc3f10e17a99761648b4a75",
+    "crc32": "342e3904",
+    "chd_note": "Convert .chd dumps to .cue + .bin first (MAME chdman extractcd, or psxrecomp/tools/psx_chd.py with libchdr) before launching or building."
+  },
+  "bios": [
+    {
+      "name": "OpenBIOS",
+      "required": false,
+      "bundled": true,
+      "path": "bios/openbios.bin",
+      "license": "MIT (PCSX-Redux, recompiled by psxrecomp)",
+      "verified_route": "cold boot to title, hut menu, intro cutscene and gameplay start"
+    },
+    {
+      "name": "SCPH-5501",
+      "required": false,
+      "bundled": false,
+      "file": "scph5501.bin",
+      "region": "USA v3.0",
+      "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "note": "Optional retail backend linked into the release executable; supply your own dump with --bios."
+    }
+  ],
+  "one_time_prepare": {
+    "needed_for": "source builds only (the Windows release zip is already built)",
+    "cwd": "repository root",
+    "command": [
+      "python", "psxrecomp/tools/title.py", "build",
+      "--project-root", ".", "--manifest", "title.toml", "--mode", "release",
+      "--disc", "<ChickenRun.cue>", "--jobs", "8",
+      "--cmake-arg=-DPSXRECOMP_BIOS_SCPH5501_IMAGE=<scph5501.bin>",
+      "--cmake-arg=-DPSX_SHELLWIN_INTERP=ON"
+    ],
+    "outputs": ["build/release/ChickenRunRecomp.exe"],
+    "note": "Regenerates game C and the five static CRTEST.DAT overlays from your own disc via aot/overlays.json. Run from a shell (no window opens)."
+  },
+  "run": {
+    "cwd": "package root (or repository root for source builds with game.toml and bios/ beside the exe)",
+    "command": [
+      "ChickenRunRecomp.exe", "--no-launcher", "--game", "game.toml",
+      "--disc", "<ChickenRun.cue>", "--bios", "bios/openbios.bin"
+    ],
+    "retail_bios_command": [
+      "ChickenRunRecomp.exe", "--no-launcher", "--game", "game.toml",
+      "--disc", "<ChickenRun.cue>", "--bios", "<scph5501.bin>"
+    ],
+    "interactive_launcher": "Run ChickenRunRecomp.exe with no arguments and choose the disc image (and optional SCPH-5501 dump) in the launcher window."
+  },
+  "saves": {
+    "memory_card_directory": "saves",
+    "relative_to": "executable directory (game.toml memcard_dir)"
+  },
+  "settings": {
+    "file": "settings.toml",
+    "relative_to": "executable directory",
+    "note": "Written by the launcher/runtime; keep settings.toml and saves/ when updating."
+  },
+  "updates": {
+    "self_update": false,
+    "note": "Manual updates: download a newer release zip, keep your saves/ and settings.toml."
+  },
+  "requirements": {
+    "os": "Windows x64",
+    "graphics": "OpenGL 3.3",
+    "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"]
+  }
+}

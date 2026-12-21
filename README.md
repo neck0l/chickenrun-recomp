@@ -50,7 +50,7 @@ No game files, BIOS images, generated code or compiled binaries are committed to
 ## What You Need
 
 - Your own legal **Chicken Run (USA, `SLUS-01304`)** disc dump:
-  - `.cue` + `.bin` raw Mode 2/2352 track, or `.chd` (converted to CUE/BIN for building).
+  - `.cue` + `.bin` raw Mode 2/2352 track. Convert `.chd` to CUE/BIN first (MAME `chdman extractcd`, or `psxrecomp\tools\psx_chd.py` with `libchdr`); the packaged launcher accepts CUE/BIN.
 - **BIOS:**
   - **OpenBIOS** is bundled (MIT, from PCSX-Redux, recompiled by psxrecomp) and verified to reach the title screen, menus, intro and gameplay start.
   - Optional: your own **SCPH-5501 (USA v3.0)** dump (`scph5501.bin`) to use the linked retail BIOS backend.
@@ -82,13 +82,15 @@ Release packages are attached to the [v0.1.1 release](https://github.com/neck0l/
 - `chickenrun-recomp-v0.1.1-src.zip` - full source tree with `psxrecomp` and `recomp-ui` submodule contents for building locally (no `.git`, no binaries, no disc/BIOS).
 - `SHA256SUMS.txt` - checksums for both archives.
 
+Machine-readable metadata lives in `.recomp.json` (recomp.board / recomp.fyi) and `launcher.json` (launcher/ front-end manifest, also included in the Windows package).
+
 The repository itself contains only source code, metadata, AOT overlay profile, docs and the tracker; never game data.
 
 ## Quick Start (from the release package)
 
 1. Download and unzip `ChickenRunRecomp-0.1.1-windows-x64.zip`.
 2. Run `ChickenRunRecomp.exe`.
-3. In the launcher choose your own `Chicken Run (USA)` disc (`.cue` + `.bin` or `.chd`). Optionally select your own `scph5501.bin`; otherwise keep the bundled OpenBIOS.
+3. In the launcher choose your own `Chicken Run (USA)` disc (`.cue` + `.bin`; convert `.chd` first). Optionally select your own `scph5501.bin`; otherwise keep the bundled OpenBIOS.
 4. Press START at the title screen, then CROSS (X) on the Door in Fowler's hut to begin a new game.
 
 ## Building from Source

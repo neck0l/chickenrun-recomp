@@ -82,6 +82,7 @@ def stage_windows(version: str, toolchain_bin: Path, stage_root: Path) -> Path:
                 shutil.copy2(item, out / "docs" / "media" / item.name)
     shutil.copy2(ROOT / "README.md", out / "README.md")
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
+    shutil.copy2(ROOT / "launcher.json", out / "launcher.json")
     start = (ROOT / "packaging" / "release" / "START_HERE.txt").read_text(encoding="utf-8")
     (out / "START_HERE.txt").write_text(start.replace("@VERSION@", version), encoding="ascii", newline="\r\n")
     shutil.copy2(ROOT / "game.toml", out / "game.toml")

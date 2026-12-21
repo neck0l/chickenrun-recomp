@@ -6,6 +6,7 @@
   "type": "recomp",
   "project": "Chicken Run Recompiled",
   "status": "in-progress",
+  "started": "2026-12-21",
   "targets": ["Windows"],
   "toolchain": "Psxrecomp",
   "approach": "Static recompilation (MIPS R3000A to C) with native runtime and five statically recompiled CRTEST.DAT overlays",
@@ -21,7 +22,18 @@
     { "name": "neck0l", "link": "https://github.com/neck0l" }
   ],
   "links": [
-    { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/chickenrun-recomp/" }
+    { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/chickenrun-recomp/" },
+    { "label": "Release v0.1.1", "url": "https://github.com/neck0l/chickenrun-recomp/releases/tag/v0.1.1" }
   ],
-  "notes": "Public v0.1.1 alpha. USA Original (SLUS-01304) boot is verified through logos, intro FMV, title screen, Fowler's hut menu, the new-game intro cutscene and gameplay start with HUD help buttons and movement; pause menu opens. 99.98% of guest instructions execute natively on the verified route with all five CRTEST.DAT overlays (VID, SUB1, SUB2, SUB4, DEB) statically recompiled. OpenBIOS is bundled (verified to title and gameplay) and an SCPH-5501 retail backend is linked for your own retail BIOS dump; no game files or BIOS images are included. Overall tracker approximately 70%: Acts 2-3, boss levels, mini-games, endings, memory-card save/load and two-player paths are still untested; see the coverage & progress tracker."
+  "launchers": [
+    { "path": "launcher.json", "in": "repo", "format": "chickenrun-recomp-launcher-v1" },
+    { "path": "launcher.json", "in": "release", "format": "chickenrun-recomp-launcher-v1" }
+  ],
+  "help": [
+    "Playtesting Acts 2-3, boss levels, mini-games and endings",
+    "Verifying in-game memory-card save/load",
+    "Checking audio, music and XA voice mixing by ear"
+  ],
+  "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "aot-overlays"],
+  "notes": "Public v0.1.1 alpha (tracker ~70%): USA Original (SLUS-01304) boot is verified through logos, intro FMV, title screen, Fowler's hut menu, the new-game intro cutscene and gameplay start with HUD help buttons, movement and pause menu; 99.98% of guest instructions execute natively on the verified 10,500-frame route with all five CRTEST.DAT overlays (VID, SUB1, SUB2, SUB4, DEB) statically recompiled (7,740 audited variants). OpenBIOS is bundled (verified to gameplay start) and an SCPH-5501 retail backend is linked for your own retail BIOS dump; no game files, disc images or BIOS images are included. Launcher manifest: launcher.json (source and Windows release package). Acts 2-3, boss levels, mini-games, endings, in-game memory-card save/load and audio-by-ear are still untested; see the coverage & progress tracker."
 }
