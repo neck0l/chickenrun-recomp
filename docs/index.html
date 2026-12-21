@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chicken Run Recompiled — PS1 static recompilation">
   <meta property="og:description" content="Boot-to-gameplay route verified at 99.98% native guest instructions. Coverage & Progress Tracker: 70% — full-game coverage pending.">
-  <meta property="og:image" content="media/title.webp">
+  <meta property="og:image" content="https://neck0l.github.io/chickenrun-recomp/media/title.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="media/title.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
@@ -139,7 +139,7 @@
             </article>
             <article class="about-card">
               <h3>Bring your own disc and BIOS</h3>
-              <p>You need your own legal dump of <strong>Chicken Run (USA, SLUS-01304)</strong> as CUE/BIN or CHD. The bundled <strong>OpenBIOS</strong> (MIT) needs no BIOS dump and is verified from cold boot to gameplay start. Optionally point the launcher at your own <strong>SCPH-5501</strong> (USA v3.0) dump to use the linked retail backend.</p>
+              <p>You need your own legal dump of <strong>Chicken Run (USA, SLUS-01304)</strong> as CUE/BIN. If you have a CHD, convert it first (<code>chdman extractcd</code>). The bundled <strong>OpenBIOS</strong> (MIT) needs no BIOS dump and is verified from cold boot to gameplay start. Optionally point the launcher at your own <strong>SCPH-5501</strong> (USA v3.0) dump to use the linked retail backend.</p>
             </article>
             <article class="about-card">
               <h3>Nothing copyrighted is shipped</h3>
@@ -300,11 +300,11 @@
             <figure class="shot">
               <a class="crt crt-shot" href="media/gameplay-walk.webp" target="_blank" rel="noopener" aria-label="Open capture 05, gameplay after movement inputs, at full size">
                 <span class="crt-screen">
-                  <img src="media/gameplay-walk.webp" width="960" height="720" decoding="async" alt="Gameplay capture after movement inputs: Ginger has walked across the wooden coop toward the right-hand lockers, with the Jump, Action and Inventory HUD prompts and radar still visible.">
+                  <img src="media/gameplay-walk.webp" width="960" height="720" decoding="async" alt="Gameplay capture after movement inputs: Ginger has walked across the wooden coop to the right-hand side near the green tank, with the Jump, Action and Inventory HUD prompts and radar still visible.">
                 </span>
                 <span class="crt-label" aria-hidden="true"><span>05 · AFTER MOVEMENT</span><span>960×720 ↗</span></span>
               </a>
-              <figcaption><strong>05 · The same coop after movement inputs</strong>With scripted pad input Ginger has crossed the room and turned toward the lockers, HUD prompts still on screen. Part of the 10,500-frame verified route (frames 8000–10400 continuously updated).</figcaption>
+              <figcaption><strong>05 · The same coop after movement inputs</strong>With scripted pad input Ginger has crossed the room to the right-hand wall, HUD prompts still on screen. Part of the 10,500-frame verified route (frames 8000–10400 continuously updated).</figcaption>
             </figure>
           </div>
 
@@ -348,7 +348,7 @@
 
               <h4 class="minihead">What you need</h4>
               <ul class="req-list">
-                <li><strong>Your own disc:</strong> Chicken Run (USA, SLUS-01304) as a raw Mode 2/2352 CUE/BIN or a CHD.</li>
+                <li><strong>Your own disc:</strong> Chicken Run (USA, SLUS-01304) as a raw Mode 2/2352 CUE/BIN (convert a CHD to CUE/BIN first).</li>
                 <li><strong>BIOS:</strong> bundled OpenBIOS (MIT, from PCSX-Redux, recompiled by psxrecomp) — verified to gameplay start. Optional: your own SCPH-5501 (USA v3.0) dump for the linked retail backend.</li>
                 <li><strong>OS:</strong> Windows x64 for the packaged build. Building from source additionally needs Python 3.11+, Git (or the source zip) and the portable <code>cmake-clang-v1</code> toolchain (Clang 22.x, CMake 3.31.x, Ninja 1.13.x).</li>
               </ul>
@@ -379,7 +379,6 @@
                 <li>In the launcher pick your own <code>Chicken Run (USA)</code> disc. Optionally pick your own <code>scph5501.bin</code>; otherwise keep the bundled OpenBIOS.</li>
                 <li>At the title screen press <kbd>START</kbd>, then <kbd>CROSS</kbd> on the Door in Fowler's hut to begin a new game.</li>
               </ol>
-              <p class="fineprint">No game files, BIOS images, generated code or compiled binaries are committed to the repository.</p>
             </div>
           </div>
         </div>
