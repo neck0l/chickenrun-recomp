@@ -6,43 +6,20 @@
    ========================================================================== */
 
 :root {
-  --night-0: #050817;
-  --night-1: #0a1030;
-  --night-2: #111a45;
-  --night-3: #1a2558;
-  --indigo: #2b3d8f;
-  --indigo-hi: #5470d8;
-  --sky: #8fa8f5;
-
   --lantern: #ffb24a;
   --lantern-hi: #ffd88f;
-  --amber: #f08a24;
-  --amber-deep: #b8531a;
-  --ember: #7a3413;
 
   --wood-0: #150b06;
-  --wood-1: #2c1a10;
-  --wood-2: #4a2d19;
-  --wood-3: #6b4526;
-  --wood-4: #8a5c34;
 
   --cream: #fff0cf;
-  --cream-2: #f2dcae;
-  --ink: #2a180c;
-  --ink-soft: #5a3d1c;
 
-  --comb: #e23b2b;
-  --comb-deep: #a41f18;
   --moss: #8fd14f;
-  --moss-deep: #3f7a2a;
   --leaf: #c4f397;
 
   --text: #f4e8d2;
   --muted: #cfbfa6;
   --faint: #b09e84;
 
-  --panel: #141024;
-  --panel-2: #1b1530;
   --line: #3a2a5a;
 
   --mono: "Courier New", Courier, ui-monospace, Consolas, monospace;
