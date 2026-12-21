@@ -18,7 +18,7 @@ No game files, BIOS images, generated code or compiled binaries are committed to
 - **Gameplay start** with the in-game HUD help buttons (Jump / Action / Inventory), character movement and action inputs, and the **pause menu** (Return to Game, Quit Game, volume and vibration options).
 - **All 5 code overlays** from `CRTEST.DAT` (VID, SUB1, SUB2, SUB4, DEB) statically recompiled at `0x800BAF7C`: 5/5 images, 7,740 audited static variants linked into the release executable.
 - **99.98% native guest instructions** on the 10,500-frame verified route (boot -> title -> hut menu -> intro cutscene -> gameplay start and movement): 3,978,341,158 native vs 796,422 interpreted instructions, all five overlay dispatches static.
-- **Memory-card access** is reached at boot (card probe screen) and settings/memory cards persist beside the executable.
+- **Memory-card probe** is reached at boot; settings persist beside the executable and memory cards use `saves/` next to it.
 
 **Not yet tested / known limits:**
 
@@ -43,7 +43,7 @@ No game files, BIOS images, generated code or compiled binaries are committed to
 | Fowler's hut main menu | Verified | Entered from title via START |
 | New-game intro cutscene | Verified | Ginger / Mac dialogue |
 | Gameplay start, HUD help buttons, movement, pause | Verified | Jump / Action / Inventory overlay, movement inputs |
-| Acts 1-3, boss levels, mini-games, endings | Untested | Pending |
+| Acts 2-3, boss levels, mini-games, endings | Untested | Rest of the game pending |
 | Memory-card save/load in game | Untested | Pending |
 | **Overall project tracker** | **~70%** | Boot-to-gameplay route verified; full-game coverage pending |
 
@@ -82,7 +82,7 @@ Release packages are attached to the [v0.1.1 release](https://github.com/neck0l/
 - `chickenrun-recomp-v0.1.1-src.zip` - full source tree with `psxrecomp` and `recomp-ui` submodule contents for building locally (no `.git`, no binaries, no disc/BIOS).
 - `SHA256SUMS.txt` - checksums for both archives.
 
-Machine-readable metadata lives in `.recomp.json` (recomp.board / recomp.fyi) and `launcher.json` (launcher/ front-end manifest, also included in the Windows package).
+Machine-readable metadata lives in `.recomp.json` (recomp.board / recomp.fyi) and `launcher.json` (launcher front-end manifest, also included in the Windows package).
 
 The repository itself contains only source code, metadata, AOT overlay profile, docs and the tracker; never game data.
 
