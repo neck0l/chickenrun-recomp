@@ -1,0 +1,11 @@
+[title]
+name = "Chicken Run"
+id = "SLUS-01304"
+players = 1
+executable = "ChickenRunRecomp"
+window_title = "Chicken Run Recompiled"
+version_file = "VERSION"
+
+[build]
+static_overlays = true
+bios_stems = ["OpenBIOS", "SCPH5501"]

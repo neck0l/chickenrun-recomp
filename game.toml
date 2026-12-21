@@ -1,0 +1,53 @@
+# Chicken Run (USA, SLUS-01304) - psxrecomp project configuration.
+# Disc digests are for data Track 01 of the retail USA dump (Redump).
+
+[game]
+name = "Chicken Run"
+id = "SLUS-01304"
+players = 1
+exe = "disc/SLUS_013.04"
+disc = "disc/ChickenRun.cue"
+load_address = "0x80010000"
+entry_pc = "0x8008783C"
+text_size = "0x00097000"
+stack_base = "0x801FFF00"
+
+[prepare_disc]
+out_dir = "disc"
+bin_name = "ChickenRun.bin"
+cue_name = "ChickenRun.cue"
+boot_exe = "SLUS_013.04"
+known_sizes = [559157424]
+known_md5 = [
+  "d9cc861c639ed4c9d80e7f41f7670a2f",
+]
+known_sha1 = [
+  "3e5ff2ca9fd62c33817ec909d502137d59bcebe9",
+]
+known_crc32 = [
+  "342e3904",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Chicken Run Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "1c992621a41e65ad5a31ad25c7c74084143d29c4228def7eecc30dd4a9628227"

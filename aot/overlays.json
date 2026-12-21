@@ -1,0 +1,354 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLUS-01304",
+  "disc_hashes": {
+    "sha1": "3e5ff2ca9fd62c33817ec909d502137d59bcebe9"
+  },
+  "expected_records": 5,
+  "strict_bounds": true,
+  "bios_resident": false,
+  "static_output": "build/generated/game/overlays_static.c",
+  "checks": [
+    {
+      "method": "pointer_strings",
+      "file": "SLUS_013.04",
+      "base": "0x80010000",
+      "file_offset": "0x800",
+      "table": "0x8009CA6C",
+      "stride": 4,
+      "strings": [
+        "BIN\\VID_OVL.BIN",
+        "BIN\\SUB1_OVL.BIN",
+        "BIN\\SUB2_OVL.BIN",
+        "BIN\\SUB4_OVL.BIN",
+        "BIN\\DEB_OVL.BIN"
+      ]
+    },
+    {
+      "method": "words",
+      "file": "SLUS_013.04",
+      "base": "0x80010000",
+      "file_offset": "0x800",
+      "values": {
+        "0x80030B64": "0x3C03800A",
+        "0x80030B9C": "0x3C02800A",
+        "0x80030BA0": "0x2442CA6C",
+        "0x80030BA4": "0x00102880",
+        "0x80030BA8": "0x00A21021",
+        "0x80030BAC": "0x3C03800A",
+        "0x80030BB0": "0x2463CA80",
+        "0x80030BB4": "0x00A32821",
+        "0x80030BB8": "0x8C440000",
+        "0x80030BBC": "0x8CA50000",
+        "0x80030BC0": "0x0C01EEFF",
+        "0x80030BC8": "0x8FBF0014",
+        "0x80030BD0": "0x03E00008",
+        "0x80030BD4": "0x27BD0018",
+        "0x80030BD8": "0x27BDFFE8",
+        "0x80030BE8": "0x0C00C2D9",
+        "0x80030BF4": "0x0C02F138",
+        "0x80030BFC": "0x0C00C2D9",
+        "0x80030C00": "0x24040004",
+        "0x8009CA6C": "0x80012528",
+        "0x8009CA80": "0x800BAF7C",
+        "0x8009CA70": "0x80012514",
+        "0x8009CA84": "0x800BAF7C",
+        "0x8009CA74": "0x80012500",
+        "0x8009CA88": "0x800BAF7C",
+        "0x8009CA78": "0x800124EC",
+        "0x8009CA8C": "0x800BAF7C",
+        "0x8009CA7C": "0x800124DC",
+        "0x8009CA90": "0x800BAF7C",
+        "0x80019924": "0x0C032086",
+        "0x80019940": "0x0C02FC73",
+        "0x8001995C": "0x0C03032E",
+        "0x80019974": "0x0C031C74",
+        "0x8001998C": "0x0C02EF7D",
+        "0x800199A4": "0x0C02FFA6",
+        "0x800199BC": "0x0C030E74",
+        "0x8001CB10": "0x0C02F138",
+        "0x8002EF10": "0x0C02F138",
+        "0x800304F8": "0x0C02F138",
+        "0x80030504": "0x0C02F138",
+        "0x80030510": "0x0C02F138",
+        "0x8003051C": "0x0C02F138",
+        "0x80031FE0": "0x0C02F138",
+        "0x80032050": "0x0C02F138",
+        "0x800320C0": "0x0C02F138",
+        "0x80032130": "0x0C02F138",
+        "0x80032C30": "0x0C02F138",
+        "0x80032C40": "0x0C02ECFF",
+        "0x80032C88": "0x0C02F138",
+        "0x80032C98": "0x0C0302B2",
+        "0x80032CC8": "0x0C02ECFF",
+        "0x80032D78": "0x0C02F138",
+        "0x800332A4": "0x0C02F138",
+        "0x8003331C": "0x0C02F138",
+        "0x800333A0": "0x0C02F138",
+        "0x8003370C": "0x0C02F138",
+        "0x80033724": "0x0C032C92",
+        "0x80033758": "0x0C02F138",
+        "0x80071CD8": "0x0C031142",
+        "0x80071CF0": "0x0C032289",
+        "0x80071D20": "0x0C032DE7",
+        "0x80071D38": "0x0C030271",
+        "0x80071D50": "0x0C02F239",
+        "0x80071D68": "0x0C0310B1",
+        "0x80071D80": "0x0C030253",
+        "0x80074EF4": "0x0C030475",
+        "0x8007560C": "0x0C03026B",
+        "0x80075634": "0x0C0301E5",
+        "0x8009CA44": "0x800BBEE4",
+        "0x8009CA48": "0x800BF1CC",
+        "0x8009CA4C": "0x800C0CB8",
+        "0x8009CA50": "0x800C8218",
+        "0x8009CA54": "0x800BBDF4",
+        "0x8009CA58": "0x800BFE98",
+        "0x8009CA5C": "0x800C39D0",
+        "0x8009CA60": "0x800CB248",
+        "0x8009CA64": "0x800BB3FC",
+        "0x8009CA68": "0x800C71D0",
+        "0x8009CB70": "0x800C8218",
+        "0x8009CB7C": "0x800C0CB8",
+        "0x8009CB88": "0x800BF1CC",
+        "0x8009CBA0": "0x800BBDF4",
+        "0x8009CBAC": "0x800BFE98",
+        "0x8009CBB8": "0x800C39D0",
+        "0x8009CBC4": "0x800C7158",
+        "0x8009CBD0": "0x800C7180",
+        "0x8009CBDC": "0x800C71A8",
+        "0x8009CBE8": "0x800CB248"
+      }
+    },
+    {
+      "method": "words",
+      "file": "CRTEST.DAT",
+      "base": "0x0",
+      "file_offset": "0x155A000",
+      "values": {
+        "0x00000000": "0x00000005",
+        "0x00000350": "0x27BDFFD8",
+        "0x00000354": "0xAFB00020",
+        "0x00001564": "0x27BDFFD0",
+        "0x00001568": "0xAFB00020"
+      }
+    },
+    {
+      "method": "words",
+      "file": "CRTEST.DAT",
+      "base": "0x0",
+      "file_offset": "0x156F000",
+      "values": {
+        "0x00000000": "0x00000006",
+        "0x00000480": "0x27BDFFA8",
+        "0x00000484": "0x3C02800C",
+        "0x00001968": "0x27BDFFE8",
+        "0x0000196C": "0xAFBF0010",
+        "0x00005A48": "0x27BDFFE0",
+        "0x00005A4C": "0xAFBF0018",
+        "0x00005B4C": "0x27BDFFE8",
+        "0x00005B50": "0x3C03800A"
+      }
+    },
+    {
+      "method": "words",
+      "file": "CRTEST.DAT",
+      "base": "0x0",
+      "file_offset": "0x1576800",
+      "values": {
+        "0x00000000": "0x00000007",
+        "0x000007F4": "0x27BDFFE0",
+        "0x000007F8": "0xAFB00010",
+        "0x00004250": "0x27BDFFC8",
+        "0x00004254": "0x24040001",
+        "0x00005818": "0x27BDFFD0",
+        "0x0000581C": "0x3C03800A",
+        "0x00005D3C": "0x27BDFFC0",
+        "0x00005D40": "0x24040001",
+        "0x0000958C": "0x27BDFFE8",
+        "0x00009590": "0xAFB00010",
+        "0x0000D29C": "0x27BDFFC8",
+        "0x0000D2A0": "0x24040001",
+        "0x0000DAA8": "0x27BDFFE8",
+        "0x0000DAAC": "0xAFBF0014"
+      }
+    },
+    {
+      "method": "words",
+      "file": "CRTEST.DAT",
+      "base": "0x0",
+      "file_offset": "0x1585800",
+      "values": {
+        "0x00000000": "0x00000008",
+        "0x00000DB4": "0x27BDFFE0",
+        "0x00000DB8": "0xAFB00010",
+        "0x00000E78": "0x27BDFFB8",
+        "0x00000E7C": "0x24040001",
+        "0x00001968": "0x27BDFFE8",
+        "0x0000196C": "0xAFBF0010",
+        "0x00004F1C": "0x27BDFFA8",
+        "0x00004F20": "0x24040001",
+        "0x000059D0": "0x27BDFFE8",
+        "0x000059D4": "0xAFBF0014",
+        "0x00008A54": "0x27BDFFE0",
+        "0x00008A58": "0x24040001",
+        "0x00009348": "0x27BDFFE8",
+        "0x0000934C": "0xAFBF0014",
+        "0x0000C1DC": "0x27BDFFE8",
+        "0x0000C1E0": "0x3C03800D",
+        "0x0000C204": "0x27BDFFE8",
+        "0x0000C208": "0x3C03800D",
+        "0x0000C22C": "0x27BDFFE8",
+        "0x0000C230": "0x3C03800D",
+        "0x0000C254": "0x27BDFFC0",
+        "0x0000C258": "0x24040001",
+        "0x000102CC": "0x27BDFFD8",
+        "0x000102D0": "0xAFBF0024",
+        "0x00010820": "0x27BDFFE8",
+        "0x00010824": "0xAFBF0010"
+      }
+    },
+    {
+      "method": "words",
+      "file": "CRTEST.DAT",
+      "base": "0x0",
+      "file_offset": "0x1553000",
+      "values": {
+        "0x00000000": "0x00000009",
+        "0x00000DE0": "0x27BDFFE8",
+        "0x00000DE4": "0xAFB00010",
+        "0x00000F68": "0x27BDFFC8",
+        "0x00000F6C": "0x3C02800C",
+        "0x00005818": "0x27BDFFA8",
+        "0x0000581C": "0xAFB00050",
+        "0x00005A30": "0x27BDFFD8",
+        "0x00005A34": "0xAFBF0020",
+        "0x00006258": "0x27BDFFB8",
+        "0x0000625C": "0xAFB10024"
+      }
+    }
+  ],
+  "images": [
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "CRTEST.DAT",
+          "file_offset": "0x155A000",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x14868",
+          "sha256": "7a92ec87dd548e6f406bc93464b9412c59b090158ef62d020eeac4566c5507de",
+          "load_addr": "0x800BAF7C",
+          "entries": [
+            "0x800BB2CC",
+            "0x800BC4E0"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "CRTEST.DAT",
+          "file_offset": "0x156F000",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x707C",
+          "sha256": "505282189948f9b5a2471dcb6dbf8e114412fea7c26c175fb5cf19572cb4e8c6",
+          "load_addr": "0x800BAF7C",
+          "entries": [
+            "0x800BB3FC",
+            "0x800BC8E4",
+            "0x800C09C4",
+            "0x800C0AC8"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "CRTEST.DAT",
+          "file_offset": "0x1576800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0xEF14",
+          "sha256": "ef39ed762105ed804e4dcf349a5f997bddf9dfc96cc25b63f81b2eeb1d3815a7",
+          "load_addr": "0x800BAF7C",
+          "entries": [
+            "0x800BB770",
+            "0x800BF1CC",
+            "0x800C0794",
+            "0x800C0CB8",
+            "0x800C4508",
+            "0x800C8218",
+            "0x800C8A24"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "CRTEST.DAT",
+          "file_offset": "0x1585800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x165C8",
+          "sha256": "a8e283dfebb5fed4e8c644ff07bca5ad4de927780da744de9c1c2be6347dc63b",
+          "load_addr": "0x800BAF7C",
+          "entries": [
+            "0x800BBD30",
+            "0x800BBDF4",
+            "0x800BC8E4",
+            "0x800BFE98",
+            "0x800C094C",
+            "0x800C39D0",
+            "0x800C42C4",
+            "0x800C7158",
+            "0x800C7180",
+            "0x800C71A8",
+            "0x800C71D0",
+            "0x800CB248",
+            "0x800CB79C"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "CRTEST.DAT",
+          "file_offset": "0x1553000",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x68C4",
+          "sha256": "45371e9ce96def23a5f0ec9328156cf48b0187c9f9ef7384d1482ef83c704891",
+          "load_addr": "0x800BAF7C",
+          "entries": [
+            "0x800BBD5C",
+            "0x800BBEE4",
+            "0x800C0794",
+            "0x800C09AC",
+            "0x800C11D4"
+          ]
+        }
+      ]
+    }
+  ]
+}

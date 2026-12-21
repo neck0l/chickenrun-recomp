@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "project": "Chicken Run Recompiled",
+    "game": "Chicken Run (USA)",
+    "serial": "SLUS-01304",
+    "version": "v0.1.1",
+    "stage": "alpha · work in progress",
+    "snapshot": "2026-12-21",
+    "data_file": "docs/data/tracker.json",
+    "source_note": "Single source of truth for every tracker number and label on this site. Checked milestones are verified in the v0.1.1 alpha on the USA disc; untested items are not failures, they simply have not been played or measured yet."
+  },
+  "overall": {
+    "percent": 70,
+    "label": "Completion tracker",
+    "summary": "5 of 8 workstreams verified · 3 untested",
+    "note": "Weighted from the workstreams below. Verified workstreams count at their full weight; untested workstreams count as 0% until a verification run actually covers them. No partial credit is guessed, and static overlay coverage is not claimed to be exhaustive."
+  },
+  "stats": [
+    {
+      "id": "disc",
+      "label": "Track 01 verified",
+      "value": "SLUS-01304",
+      "detail": "USA · 559,157,424 bytes · SHA-1 3e5ff2ca…",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "overlays",
+      "label": "Overlays AOT static",
+      "value": "5/5",
+      "detail": "CRTEST.DAT · shared slot 0x800BAF7C",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "variants",
+      "label": "Static overlay variants",
+      "value": "7,740",
+      "detail": "audited · 6 generated overlay files",
+      "state": "verified",
+      "state_label": "AUDITED"
+    },
+    {
+      "id": "dispatch",
+      "label": "Dispatch entries",
+      "value": "2,429",
+      "detail": "main EXE · 1,224 first-pass JAL seeds · 197 C shards",
+      "state": "verified",
+      "state_label": "GENERATED"
+    },
+    {
+      "id": "native",
+      "label": "Native instructions",
+      "value": "99.98%",
+      "detail": "10,500-frame verified route · OpenBIOS · 33.4 s wall",
+      "state": "measured",
+      "state_label": "MEASURED"
+    },
+    {
+      "id": "overall",
+      "label": "Overall tracker",
+      "value": "~70%",
+      "detail": "boot-to-gameplay route verified · full game still pending",
+      "state": "wip",
+      "state_label": "IN PROGRESS"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "disc",
+      "label": "Disc & boot EXE analysis",
+      "weight": 10,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "Track 01 digests, ISO9660 tree, SYSTEM.CNF, SLUS_013.04 header and the CRTEST.DAT layout are checked against the USA disc."
+    },
+    {
+      "id": "main_exe",
+      "label": "Main EXE static recompilation",
+      "weight": 15,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "1,224 first-pass JAL seeds → 2,429 dispatch entries across 197 generated C shards."
+    },
+    {
+      "id": "overlays",
+      "label": "Overlays: 5/5 statically recompiled",
+      "weight": 15,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "VID, SUB1, SUB2, SUB4 and DEB from CRTEST.DAT at shared slot 0x800BAF7C · 7,740 audited static variants in 6 files · aot/overlays.json."
+    },
+    {
+      "id": "route",
+      "label": "Boot → title → hut → intro → gameplay → pause",
+      "weight": 25,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "OpenBIOS release run, 10,500 frames (33.4 s): 99.98% native guest instructions (3,978,341,158 native / 796,422 interpreted), all overlay dispatches static. Includes the CD-ROM DMA runtime fix (commit 80b80138)."
+    },
+    {
+      "id": "retail_bios",
+      "label": "Retail SCPH-5501 backend (title screen)",
+      "weight": 5,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "Separate 3,600-frame capture reached the same title screen at 99.93% native. Optional backend; requires your own SCPH-5501 dump."
+    },
+    {
+      "id": "full_game",
+      "label": "Acts 2–3, boss levels, mini-games, endings",
+      "weight": 20,
+      "value": 0,
+      "state": "untested",
+      "state_label": "UNTESTED",
+      "note": "Not yet tested. The opening room, menus, intro cutscene and movement are verified; the rest of the game has not been walked, including the mini-game overlays (egg catch, catapult, seesaw, crate engine, dog chase, …)."
+    },
+    {
+      "id": "memcard",
+      "label": "In-game memory-card save / load",
+      "weight": 5,
+      "value": 0,
+      "state": "untested",
+      "state_label": "UNTESTED",
+      "note": "Boot-time card probe is reached and settings persist beside the executable; saving and loading inside the game is untested."
+    },
+    {
+      "id": "audio",
+      "label": "Audio by ear (music, voice, XA)",
+      "weight": 5,
+      "value": 0,
+      "state": "untested",
+      "state_label": "UNTESTED",
+      "note": "Audio is present and non-silent at boot; music/voice mixing and XA streaming have not been verified by ear across the game."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "disc_analysis",
+      "label": "Disc analysis — hashes, ISO9660, SYSTEM.CNF, boot EXE",
+      "state": "verified",
+      "note": "Track 01 SHA-1 3e5ff2ca9fd62c33817ec909d502137d59bcebe9 · SLUS_013.04, 620,544 bytes, entry 0x8008783C"
+    },
+    {
+      "id": "main_exe",
+      "label": "Main EXE static recompilation (SLUS_013.04)",
+      "state": "verified",
+      "note": "1,224 first-pass JAL seeds · 2,429 dispatch entries · 197 generated C shards"
+    },
+    {
+      "id": "overlays",
+      "label": "Five CRTEST.DAT overlays located, extracted and statically recompiled",
+      "state": "verified",
+      "note": "5/5 at 0x800BAF7C · 7,740 audited static variants in 6 files"
+    },
+    {
+      "id": "cd_dma",
+      "label": "CD-ROM DMA runtime fix (in-flight transfer latch)",
+      "state": "verified",
+      "note": "psxrecomp fork commit 80b80138 · branch chickenrun-cd-dma"
+    },
+    {
+      "id": "cold_boot",
+      "label": "Cold boot, studio logos and intro FMV",
+      "state": "verified",
+      "note": "OpenBIOS verified through to gameplay · retail SCPH-5501 verified to the title screen"
+    },
+    {
+      "id": "title",
+      "label": "Title screen — Start Game / Load Game",
+      "state": "verified",
+      "note": "Reached under OpenBIOS and the retail SCPH-5501 backend"
+    },
+    {
+      "id": "hut_menu",
+      "label": "Fowler's hut main menu",
+      "state": "verified",
+      "note": "Entered from the title via START · CROSS on the Door begins a new game"
+    },
+    {
+      "id": "intro_cutscene",
+      "label": "New-game intro cutscene — Ginger and Mac",
+      "state": "verified",
+      "note": "On-screen dialogue: the butter knife, broken shears and wire-cutter plan"
+    },
+    {
+      "id": "gameplay_start",
+      "label": "Gameplay start — HUD help buttons, movement, pause menu",
+      "state": "verified",
+      "note": "Jump / Action / Inventory help overlay · movement and action inputs · pause: Return to Game, Quit Game, volume, vibration"
+    },
+    {
+      "id": "route_native",
+      "label": "99.98% native guest instructions on the 10,500-frame verified route",
+      "state": "verified",
+      "note": "3,978,341,158 native / 796,422 interpreted · all 5 overlay dispatches static · OpenBIOS · 33.4 s wall"
+    },
+    {
+      "id": "acts_2_3",
+      "label": "Acts 2–3 and boss levels",
+      "state": "untested",
+      "note": "Untested — not yet played in a verification run"
+    },
+    {
+      "id": "minigames",
+      "label": "Mini-games (egg catch, catapult, seesaw, crate engine, dog chase, …)",
+      "state": "untested",
+      "note": "Untested — overlay code is linked, the routes have not been walked yet"
+    },
+    {
+      "id": "endings",
+      "label": "Endings and full playthrough",
+      "state": "untested",
+      "note": "Untested — no complete run yet"
+    },
+    {
+      "id": "memcard",
+      "label": "In-game memory-card save / load",
+      "state": "untested",
+      "note": "Untested — only the boot-time card probe has run"
+    },
+    {
+      "id": "audio",
+      "label": "Audio by ear — music, voice and XA mixing",
+      "state": "untested",
+      "note": "Untested — audio is non-silent at boot but has not been verified by ear"
+    },
+    {
+      "id": "two_player",
+      "label": "Two-player paths",
+      "state": "untested",
+      "note": "Untested — not covered by the verified route"
+    }
+  ],
+  "overlays": [
+    {
+      "slot": 0,
+      "name": "BIN\\VID_OVL.BIN",
+      "role": "MDEC movie player",
+      "archive_index": 255,
+      "size": 84072,
+      "code_start_file": "0x350",
+      "code_start_ram": "0x800BB2CC",
+      "load_base": "0x800BAF7C",
+      "crc32": "f60482cc",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 1,
+      "name": "BIN\\SUB1_OVL.BIN",
+      "role": "Dog chase",
+      "archive_index": 256,
+      "size": 28796,
+      "code_start_file": "0x480",
+      "code_start_ram": "0x800BB3FC",
+      "load_base": "0x800BAF7C",
+      "crc32": "8b063db3",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 2,
+      "name": "BIN\\SUB2_OVL.BIN",
+      "role": "Catapult / seesaw / fireworks",
+      "archive_index": 257,
+      "size": 61204,
+      "code_start_file": "0x7F4",
+      "code_start_ram": "0x800BB770",
+      "load_base": "0x800BAF7C",
+      "crc32": "0d6ab2e1",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 3,
+      "name": "BIN\\SUB4_OVL.BIN",
+      "role": "Crate engine / construct",
+      "archive_index": 258,
+      "size": 91592,
+      "code_start_file": "0xDB4",
+      "code_start_ram": "0x800BBD30",
+      "load_base": "0x800BAF7C",
+      "crc32": "1f880ce5",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 4,
+      "name": "BIN\\DEB_OVL.BIN",
+      "role": "Debug menu / viewer",
+      "archive_index": 254,
+      "size": 26820,
+      "code_start_file": "0xDE0",
+      "code_start_ram": "0x800BBD5C",
+      "load_base": "0x800BAF7C",
+      "crc32": "787b634e",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    }
+  ],
+  "checksums": [
+    {
+      "item": "Track 01 BIN (ChickenRun.bin)",
+      "algo": "MD5",
+      "value": "d9cc861c639ed4c9d80e7f41f7670a2f",
+      "copy": true
+    },
+    {
+      "item": "Track 01 BIN (ChickenRun.bin)",
+      "algo": "SHA-1",
+      "value": "3e5ff2ca9fd62c33817ec909d502137d59bcebe9",
+      "copy": true
+    },
+    {
+      "item": "Track 01 BIN (ChickenRun.bin)",
+      "algo": "SHA-256",
+      "value": "2564c9fd492a8faaeafc525e0dcd7806669a5bd74fc3f10e17a99761648b4a75",
+      "copy": true
+    },
+    {
+      "item": "Track 01 BIN (ChickenRun.bin)",
+      "algo": "CRC32",
+      "value": "342e3904",
+      "copy": true
+    },
+    {
+      "item": "Boot EXE (SLUS_013.04)",
+      "algo": "SHA-256",
+      "value": "584d3619b4ddabab0f8445dc97f987898bafba558cc5c1b0342da9ee3bf175d7",
+      "copy": true
+    },
+    {
+      "item": "Optional retail BIOS (SCPH-5501, your own dump)",
+      "algo": "SHA-256",
+      "value": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "copy": true
+    },
+    {
+      "item": "Release archives (Windows x64 + source)",
+      "algo": "SHA-256",
+      "value": "Published in SHA256SUMS.txt on the v0.1.1 release page",
+      "copy": false
+    }
+  ]
+}
