@@ -1121,10 +1121,10 @@ section[id] {
 
 .plan-box-on svg {
   position: absolute;
-  left: -3px;
-  top: -13px;
-  width: 34px;
-  height: 34px;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
   color: #1c7a2c;
   filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55));
   pointer-events: none;
