@@ -8,7 +8,7 @@ No game files, BIOS images, generated code or compiled binaries are committed to
 
 ## Status at a Glance
 
-**Tracker: ~70% complete.** Detailed numbers and milestone checks live in [docs/data/tracker.json](docs/data/tracker.json) and on the [Coverage & Progress Tracker](https://neck0l.github.io/chickenrun-recomp/).
+**Tracker: ~70% complete.** Detailed numbers and milestone checks live in [docs/data/tracker.json](docs/data/tracker.json) and on the [Coverage & Progress Tracker](https://nekiklokan.github.io/chickenrun-recomp/).
 
 **Works now (verified in the alpha on the USA disc; v0.1.2 runs re-verified on Windows x64 and Linux x86_64):**
 
@@ -84,7 +84,7 @@ No game files, BIOS images, generated code or compiled binaries are committed to
 
 ## Download
 
-Release packages are attached to the [v0.1.2 release](https://github.com/neck0l/chickenrun-recomp/releases/tag/v0.1.2):
+Release packages are attached to the [v0.1.2 release](https://github.com/nekiklokan/chickenrun-recomp/releases/tag/v0.1.2):
 
 - `ChickenRunRecomp-0.1.2-windows-x64.zip` - runnable Windows x64 build (executable, runtime libraries, OpenBIOS, mod catalog, input maps, docs). No disc, no retail BIOS, no generated code.
 - `ChickenRunRecomp-0.1.2-linux-x86_64.tar.gz` - runnable Linux x86_64 build (ELF executable, launcher assets, OpenBIOS, mod catalog, input maps, docs, `START_HERE.txt`, desktop entry and icon). No disc, no retail BIOS, no generated code.
@@ -128,7 +128,7 @@ The repository itself contains only source code, metadata, AOT overlay profile, 
 
 ## Building from Source
 
-With submodules checked out at their pinned commits (`psxrecomp` points to the `neck0l/psxrecomp` fork, branch `chickenrun-cd-dma`, commit `80b80138`; `recomp-ui` `6b3e908`). `title.py build` regenerates the static overlays from the original disc using `aot/overlays.json` (5 images / 7,740 audited variants) and compiles the game C, the static overlay shards and the OpenBIOS + SCPH-5501 BIOS backends from `game.toml` and `title.toml`.
+With submodules checked out at their pinned commits (`psxrecomp` points to the `nekiklokan/psxrecomp` fork, branch `chickenrun-cd-dma`, commit `80b80138`; `recomp-ui` `6b3e908`). `title.py build` regenerates the static overlays from the original disc using `aot/overlays.json` (5 images / 7,740 audited variants) and compiles the game C, the static overlay shards and the OpenBIOS + SCPH-5501 BIOS backends from `game.toml` and `title.toml`.
 
 ### Windows x64
 
@@ -210,9 +210,9 @@ The shared `psxrecomp/tools/package_title_release.py` packager is not used: it p
 
 `aot/overlays.json` (schema `psxrecomp AOT methods v1`) encodes those five archive extents via `fixed_address_extents` on `CRTEST.DAT`, pins the loader words, pointer tables and direct call sites as evidence, and links 7,740 audited variants as `build/generated/game/overlays_static*.c` (`static_overlays = true`).
 
-### CD-ROM DMA fix (`neck0l/psxrecomp` `80b80138`)
+### CD-ROM DMA fix (`nekiklokan/psxrecomp` `80b80138`)
 
-On the USA disc the game's CD pump can issue a new CD-DMA kick while an earlier asynchronous CD-DMA is still waiting for disc data (observed at frame 2817: a 504-word transfer to `0x124A7C` still had words pending when the guest rewrote `MADR` for a later request). The runtime used the live `channels[3]` registers for the remaining words, so stragglers were written to the new `MADR` (`0x8009EE38`, inside the stack), overwriting a saved return address and crashing in the font routine at `0x8007C650`. The fix latches the in-flight CD destination and step at kick (`s_cdrom_cur_addr`, `s_cdrom_step`), keeps them updated only by the transfer itself, and re-derives them on snapshot load. It is carried as commit `80b80138` on branch `chickenrun-cd-dma` of the [psxrecomp fork](https://github.com/neck0l/psxrecomp).
+On the USA disc the game's CD pump can issue a new CD-DMA kick while an earlier asynchronous CD-DMA is still waiting for disc data (observed at frame 2817: a 504-word transfer to `0x124A7C` still had words pending when the guest rewrote `MADR` for a later request). The runtime used the live `channels[3]` registers for the remaining words, so stragglers were written to the new `MADR` (`0x8009EE38`, inside the stack), overwriting a saved return address and crashing in the font routine at `0x8007C650`. The fix latches the in-flight CD destination and step at kick (`s_cdrom_cur_addr`, `s_cdrom_step`), keeps them updated only by the transfer itself, and re-derives them on snapshot load. It is carried as commit `80b80138` on branch `chickenrun-cd-dma` of the [psxrecomp fork](https://github.com/nekiklokan/psxrecomp).
 
 ### Linux build and packaging
 

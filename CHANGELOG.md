@@ -80,7 +80,7 @@ recompilation of *Chicken Run* (PS1, USA, `SLUS-01304`) built on
 
 ### Runtime fix
 
-- `psxrecomp` fork ([neck0l/psxrecomp](https://github.com/neck0l/psxrecomp),
+- `psxrecomp` fork ([nekiklokan/psxrecomp](https://github.com/nekiklokan/psxrecomp),
   branch `chickenrun-cd-dma`, commit `80b80138`): the in-flight CD-ROM DMA
   destination and step are latched at kick instead of following the live
   `channels[3]` registers. This stops a pending multi-frame CD-DMA transfer

@@ -331,7 +331,7 @@ def main() -> int:
         "commit": git_output(ROOT, "rev-parse", "HEAD"),
         "psxrecomp": git_output(ROOT / "psxrecomp", "rev-parse", "HEAD"),
         "recomp_ui": git_output(ROOT / "recomp-ui", "rev-parse", "HEAD"),
-        "psxrecomp_origin": "https://github.com/neck0l/psxrecomp (branch chickenrun-cd-dma)",
+        "psxrecomp_origin": "https://github.com/nekiklokan/psxrecomp (branch chickenrun-cd-dma)",
         "artifacts": manifest_files,
     }
     if want_linux:

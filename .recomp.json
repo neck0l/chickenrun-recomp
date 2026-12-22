@@ -19,11 +19,11 @@
     }
   ],
   "maintainers": [
-    { "name": "neck0l", "link": "https://github.com/neck0l" }
+    { "name": "nekiklokan", "link": "https://github.com/nekiklokan" }
   ],
   "links": [
-    { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/chickenrun-recomp/" },
-    { "label": "Release v0.1.2", "url": "https://github.com/neck0l/chickenrun-recomp/releases/tag/v0.1.2" }
+    { "label": "Coverage & progress tracker", "url": "https://nekiklokan.github.io/chickenrun-recomp/" },
+    { "label": "Release v0.1.2", "url": "https://github.com/nekiklokan/chickenrun-recomp/releases/tag/v0.1.2" }
   ],
   "launchers": [
     { "path": "launcher.json", "in": "repo", "format": "chickenrun-recomp-launcher-v1" },

@@ -53,8 +53,8 @@ node docs\tools\sync_fallback.mjs
 
 ## Notes
 
-- External links point at `github.com/neck0l/chickenrun-recomp` (repo, releases, release assets), `neck0l.github.io/chickenrun-recomp/`
-  (Pages tracker), `github.com/RetroPortingToolKit/psxrecomp`, `github.com/neck0l/psxrecomp` and `recomp.fyi`.
+- External links point at `github.com/nekiklokan/chickenrun-recomp` (repo, releases, release assets), `nekiklokan.github.io/chickenrun-recomp/`
+  (Pages tracker), `github.com/RetroPortingToolKit/psxrecomp`, `github.com/nekiklokan/psxrecomp` and `recomp.fyi`.
   If a release asset filename changes, update the Download section in `index.html` and the checksum rows in `tracker.json`.
 - Only `.webp` and `.svg` images are used; no new PNGs are added to `docs/`.
 - `docs/media/*.webp` are real game captures and remain the property of their respective owners; the project is an unofficial fan project.
