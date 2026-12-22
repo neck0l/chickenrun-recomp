@@ -39,6 +39,9 @@ WINDOWS_PACKAGE_ALLOWED = {
     "bios/openbios.bin",
 }
 LINUX_PACKAGE_ALLOWED = {"bios/openbios.bin"}
+# Fixed timestamp (2026-12-22T00:00:00Z) for generated text files and tar
+# members so repackaging unchanged inputs gives byte-identical archives.
+REPRO_MTIME = 1797897600
 LINUX_GLIBC_BUILT_ON = "2.36"
 LINUX_REQUIREMENTS = {
     "os": "Linux x86_64",
@@ -135,7 +138,11 @@ def stage_windows(version: str, toolchain_bin: Path, stage_root: Path, build: Pa
     start = (ROOT / "packaging" / "release" / "START_HERE.txt").read_text(encoding="utf-8")
     if "@VERSION@" not in start:
         raise SystemExit("Windows START_HERE.txt template is missing @VERSION@")
-    (out / "START_HERE.txt").write_text(start.replace("@VERSION@", version), encoding="ascii", newline="\r\n")
+    start_path = out / "START_HERE.txt"
+    start_path.write_text(start.replace("@VERSION@", version), encoding="ascii", newline="\r\n")
+    # Fixed mtime: create_release_zip stores mtimes, so a fresh "now" stamp
+    # would change the zip bytes on every run.
+    os.utime(start_path, (REPRO_MTIME, REPRO_MTIME))
     # Hard gate: nothing copyrighted / generated may enter the player package.
     for path in out.rglob("*"):
         if not path.is_file():
@@ -198,7 +205,7 @@ def write_tarball(source_parent: Path, top: str, target: Path) -> None:
             arcname = path.relative_to(source_parent).as_posix()
             info = tarfile.TarInfo(arcname)
             rel = arcname.split("/", 1)[1] if "/" in arcname else ""
-            info.mtime = 1797897600  # 2026-12-22T00:00:00Z, fixed for reproducible archives
+            info.mtime = REPRO_MTIME  # fixed for reproducible archives
             if path.is_dir():
                 info.type = tarfile.DIRTYPE
                 info.mode = 0o755
