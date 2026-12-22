@@ -127,8 +127,8 @@ stages both packages from the release builds and cuts:
 
 | Artifact | Size (bytes) | SHA-256 |
 |---|---:|---|
-| `ChickenRunRecomp-0.1.2-windows-x64.zip` | see `RELEASE_MANIFEST.json` | see `SHA256SUMS.txt` |
-| `ChickenRunRecomp-0.1.2-linux-x86_64.tar.gz` | see `RELEASE_MANIFEST.json` | see `SHA256SUMS.txt` |
+| `ChickenRunRecomp-0.1.2-windows-x64.zip` | 16,535,976 | `46bfe5b22e3540a12379e8a7c298fe431a27ab3bba9ff3bcca39d9b491c85a6d` |
+| `ChickenRunRecomp-0.1.2-linux-x86_64.tar.gz` | 16,897,765 | `6e001a179aea311953df89f3cf1516bc0adfbdb4b05afb903bfbc4ff1e91639e` |
 | `chickenrun-recomp-v0.1.2-src.zip` | see `RELEASE_MANIFEST.json` | see `SHA256SUMS.txt` |
 
 `SHA256SUMS.txt` lists all three archives with their SHA-256; the published

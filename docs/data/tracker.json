@@ -357,14 +357,14 @@
     {
       "item": "ChickenRunRecomp-0.1.2-windows-x64.zip",
       "algo": "SHA-256",
-      "value": "Published in SHA256SUMS.txt on the v0.1.2 release page",
-      "copy": false
+      "value": "46bfe5b22e3540a12379e8a7c298fe431a27ab3bba9ff3bcca39d9b491c85a6d",
+      "copy": true
     },
     {
       "item": "ChickenRunRecomp-0.1.2-linux-x86_64.tar.gz",
       "algo": "SHA-256",
-      "value": "Published in SHA256SUMS.txt on the v0.1.2 release page",
-      "copy": false
+      "value": "6e001a179aea311953df89f3cf1516bc0adfbdb4b05afb903bfbc4ff1e91639e",
+      "copy": true
     },
     {
       "item": "chickenrun-recomp-v0.1.2-src.zip",
