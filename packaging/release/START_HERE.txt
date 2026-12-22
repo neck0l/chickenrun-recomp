@@ -18,6 +18,9 @@ if you want to use the retail BIOS, point the BIOS option at your own
 scph5501.bin. Settings, memory cards and saves are stored next to the
 executable.
 
+Linux x86_64 is supported too: use
+ChickenRunRecomp-@VERSION@-linux-x86_64.tar.gz and its START_HERE.txt.
+
 Default controls (PlayStation pad / keyboard mapping is available in the
 launcher):
   D-pad / arrows  move
@@ -29,7 +32,8 @@ launcher):
   Start           pause
   Select          toggle on-screen help buttons
 
-Status: v0.1.1 alpha. Verified: cold boot, title screen, Fowler's hut menu,
-intro cutscene, gameplay start, movement and pause menu. Full Acts 1-3,
-boss levels, mini-games, endings and memory-card save/load are untested.
-See README.md and the online coverage & progress tracker.
+Status: v@VERSION@ alpha. Verified on Windows (OpenBIOS, 10,500-frame
+scripted route): cold boot, title screen, Fowler's hut menu, intro cutscene,
+gameplay start, movement and pause menu. Full Acts 1-3, boss levels,
+mini-games, endings and memory-card save/load are untested. See README.md
+and the online coverage & progress tracker.

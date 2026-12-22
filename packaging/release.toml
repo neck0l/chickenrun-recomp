@@ -1,9 +1,11 @@
 # Release recipe for Chicken Run Recompiled (schema 1).
 # The shared packager (psxrecomp/tools/package_title_release.py) pins
-# OpenBIOS + SCPH-1001 retail backends; this title links OpenBIOS + SCPH-5501
-# (USA v3.0) instead. The v0.1.1 packages are therefore cut with
-# tools/package_release.py: title.py build --mode release first, then stage
-# the runtime files and zip them via create_release_zip.py.
+# OpenBIOS + SCPH-1001 retail backends and builds an AppImage from a [linux]
+# recipe section; this title links OpenBIOS + SCPH-5501 (USA v3.0) instead
+# and ships a portable Linux tar.gz. Packages are cut with
+# tools/package_release.py (--platform windows|linux|all): title.py build
+# --mode release first, then stage the runtime files and pack them via
+# create_release_zip.py / tar.gz.
 schema = 1
 
 [product]
