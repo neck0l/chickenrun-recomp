@@ -1,7 +1,7 @@
 {
   "schema": "chickenrun-recomp-launcher-v1",
   "project": "Chicken Run Recompiled",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "game": {
     "title": "Chicken Run",
     "serial": "SLUS-01304",
@@ -12,8 +12,28 @@
   "executable": {
     "name": "ChickenRunRecomp.exe",
     "platform": "windows-x64",
-    "release_package": "ChickenRunRecomp-0.1.1-windows-x64.zip",
+    "release_package": "ChickenRunRecomp-0.1.2-windows-x64.zip",
     "source_build_output": "build/release/ChickenRunRecomp.exe"
+  },
+  "platforms": {
+    "windows-x64": {
+      "executable": "ChickenRunRecomp.exe",
+      "release_package": "ChickenRunRecomp-0.1.2-windows-x64.zip",
+      "source_build_output": "build/release/ChickenRunRecomp.exe",
+      "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"]
+    },
+    "linux-x86_64": {
+      "executable": "ChickenRunRecomp",
+      "release_package": "ChickenRunRecomp-0.1.2-linux-x86_64.tar.gz",
+      "source_build_output": "build-linux/release/ChickenRunRecomp",
+      "glibc_min": "2.36",
+      "verified_with": "Xvfb + Mesa llvmpipe software OpenGL 4.5 (Debian 12, GCC 12.2)",
+      "run_command": [
+        "./ChickenRunRecomp", "--no-launcher", "--game", "game.toml",
+        "--disc", "<ChickenRun.cue>", "--bios", "bios/openbios.bin"
+      ],
+      "interactive_launcher": "Run ./ChickenRunRecomp with no arguments and choose the disc image (and optional SCPH-5501 dump) in the launcher window."
+    }
   },
   "disc": {
     "required": true,
@@ -34,7 +54,7 @@
       "bundled": true,
       "path": "bios/openbios.bin",
       "license": "MIT (PCSX-Redux, recompiled by psxrecomp)",
-      "verified_route": "cold boot to title, hut menu, intro cutscene and gameplay start"
+      "verified_route": "cold boot to title, hut menu, intro cutscene and gameplay start (Windows and Linux)"
     },
     {
       "name": "SCPH-5501",
@@ -47,7 +67,7 @@
     }
   ],
   "one_time_prepare": {
-    "needed_for": "source builds only (the Windows release zip is already built)",
+    "needed_for": "source builds only (the release archives are already built)",
     "cwd": "repository root",
     "command": [
       "python", "psxrecomp/tools/title.py", "build",
@@ -57,7 +77,15 @@
       "--cmake-arg=-DPSX_SHELLWIN_INTERP=ON"
     ],
     "outputs": ["build/release/ChickenRunRecomp.exe"],
-    "note": "Regenerates game C and the five static CRTEST.DAT overlays from your own disc via aot/overlays.json. Run from a shell (no window opens)."
+    "linux_command": [
+      "python3", "psxrecomp/tools/title.py", "build",
+      "--project-root", ".", "--manifest", "title.toml", "--mode", "release",
+      "--disc", "<ChickenRun.cue>", "--jobs", "8",
+      "--cmake-arg=-DPSXRECOMP_BIOS_SCPH5501_IMAGE=<scph5501.bin>",
+      "--cmake-arg=-DPSX_SHELLWIN_INTERP=ON"
+    ],
+    "linux_outputs": ["build/release/ChickenRunRecomp"],
+    "note": "Regenerates game C and the five static CRTEST.DAT overlays from your own disc via aot/overlays.json. Run from a shell (no window opens). On Linux, hide clang 14 or use GCC 12 (see README)."
   },
   "run": {
     "cwd": "package root (or repository root for source builds with game.toml and bios/ beside the exe)",
@@ -69,7 +97,16 @@
       "ChickenRunRecomp.exe", "--no-launcher", "--game", "game.toml",
       "--disc", "<ChickenRun.cue>", "--bios", "<scph5501.bin>"
     ],
-    "interactive_launcher": "Run ChickenRunRecomp.exe with no arguments and choose the disc image (and optional SCPH-5501 dump) in the launcher window."
+    "interactive_launcher": "Run ChickenRunRecomp.exe with no arguments and choose the disc image (and optional SCPH-5501 dump) in the launcher window.",
+    "linux_command": [
+      "./ChickenRunRecomp", "--no-launcher", "--game", "game.toml",
+      "--disc", "<ChickenRun.cue>", "--bios", "bios/openbios.bin"
+    ],
+    "linux_retail_bios_command": [
+      "./ChickenRunRecomp", "--no-launcher", "--game", "game.toml",
+      "--disc", "<ChickenRun.cue>", "--bios", "<scph5501.bin>"
+    ],
+    "linux_interactive_launcher": "Run ./ChickenRunRecomp with no arguments and choose the disc image (and optional SCPH-5501 dump) in the launcher window."
   },
   "saves": {
     "memory_card_directory": "saves",
@@ -82,11 +119,20 @@
   },
   "updates": {
     "self_update": false,
-    "note": "Manual updates: download a newer release zip, keep your saves/ and settings.toml."
+    "note": "Manual updates: download a newer release archive (Windows zip or Linux tar.gz), keep your saves/ and settings.toml."
   },
   "requirements": {
     "os": "Windows x64",
     "graphics": "OpenGL 3.3",
-    "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"]
+    "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"],
+    "linux": {
+      "os": "Linux x86_64, glibc 2.36 or newer",
+      "graphics": "OpenGL 3.3",
+      "session": "X11 or Wayland (SDL3)",
+      "runtime_libraries": [
+        "libc.so.6", "libm.so.6", "libstdc++.so.6", "libgcc_s.so.1", "libz.so.1",
+        "libfreetype.so.6", "libharfbuzz.so.0", "libOpenGL.so.0"
+      ]
+    }
   }
 }

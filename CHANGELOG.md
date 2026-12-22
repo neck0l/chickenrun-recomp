@@ -1,5 +1,60 @@
 # Changelog
 
+## v0.1.2 - 2026-12-22 (alpha)
+
+Native **Linux x86_64** support alongside Windows x64. No gameplay or runtime
+code changed; the `psxrecomp` (`80b80138`) and `recomp-ui` (`6b3e908`) pins
+are unchanged.
+
+### Added
+
+- Linux x86_64 release build: `ChickenRunRecomp-0.1.2-linux-x86_64.tar.gz`
+  (ELF executable built with GCC 12.2 on Debian 12 / glibc 2.36, launcher
+  assets, bundled OpenBIOS, mod catalog, default input maps, docs,
+  `START_HERE.txt`, `.desktop` entry and icon).
+- Linux verification on Xvfb with Mesa llvmpipe software OpenGL 4.5: the
+  10,500-frame OpenBIOS route (cold boot, title screen, Fowler's hut menu,
+  intro cutscene, gameplay start with HUD help buttons, movement and action
+  inputs) reaches gameplay with the same instruction counts as Windows
+  (3,978,341,158 native / 796,422 interpreted, 99.980% native) and the same
+  960x720 captured frames.
+- `tools/package_release.py`: `--platform windows|linux|all`, Linux tar.gz
+  staging with payload gates, verification helpers in both packages, and
+  `RELEASE_MANIFEST.json` platform entries. Emits the Windows zip, Linux
+  tar.gz, source zip, `SHA256SUMS.txt` and `RELEASE_MANIFEST.json`.
+- `packaging/release/START_HERE-linux.txt`, Linux build instructions in
+  `README.md`, `docs/verification-v0.1.2.md`, `tools/verify_linux.sh`,
+  `tools/verify_windows.ps1` and `tools/inputs/clean_playthrough.txt`
+  (scripted pad input for the verified route).
+
+### Changed
+
+- Windows x64 package re-verified at v0.1.2: rebuilt executable, clean-folder
+  smoke test, and the 10,500-frame capture is byte-identical to the v0.1.1
+  frames.
+- `launcher.json` describes both `windows-x64` and `linux-x86_64`; `.recomp.json`
+  targets `["Windows","Linux"]`; docs site and tracker list the v0.1.2
+  archives, checksums and Linux verification run.
+
+### Known limits
+
+- The Linux build was verified only under Xvfb with Mesa llvmpipe software
+  OpenGL on Debian 12. Hardware GPUs, Wayland sessions, audio devices and
+  other distributions or glibc versions were not tested; glibc 2.36 or newer
+  is required. The interactive launcher UI on Linux was not clicked through
+  (verification runs use `--no-launcher`; the launcher window was only checked
+  to start and render). The optional retail SCPH-5501 backend and the pause
+  menu (both verified separately on Windows in v0.1.1) were not re-run for
+  v0.1.2 or on Linux.
+- Building on Linux: `psxrecomp_cli.py` prefers Clang when present, and
+  Debian 12's Clang 14 rejects a structured-binding lambda capture in
+  `psxrecomp/recompiler/src/code_generator.cpp`; use GCC 12 (as in the
+  provided instructions) or a newer Clang.
+- Untested on both platforms: Acts 2-3, boss levels, mini-games, endings,
+  full playthroughs, in-game memory-card save/load and audio by ear. Static
+  overlay coverage is not proven exhaustive. Only the USA release
+  (`SLUS-01304`) is supported.
+
 ## v0.1.1 - 2026-12-21 (alpha)
 
 First public alpha of **Chicken Run Recompiled**: native Windows x64 static

@@ -7,7 +7,7 @@
   "project": "Chicken Run Recompiled",
   "status": "in-progress",
   "started": "2026-12-21",
-  "targets": ["Windows"],
+  "targets": ["Windows", "Linux"],
   "toolchain": "Psxrecomp",
   "approach": "Static recompilation (MIPS R3000A to C) with native runtime and five statically recompiled CRTEST.DAT overlays",
   "original": [
@@ -23,7 +23,7 @@
   ],
   "links": [
     { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/chickenrun-recomp/" },
-    { "label": "Release v0.1.1", "url": "https://github.com/neck0l/chickenrun-recomp/releases/tag/v0.1.1" }
+    { "label": "Release v0.1.2", "url": "https://github.com/neck0l/chickenrun-recomp/releases/tag/v0.1.2" }
   ],
   "launchers": [
     { "path": "launcher.json", "in": "repo", "format": "chickenrun-recomp-launcher-v1" },
@@ -32,8 +32,9 @@
   "help": [
     "Playtesting Acts 2-3, boss levels, mini-games and endings",
     "Verifying in-game memory-card save/load",
-    "Checking audio, music and XA voice mixing by ear"
+    "Checking audio, music and XA voice mixing by ear",
+    "Testing Linux on hardware GPUs and other distributions"
   ],
-  "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "aot-overlays"],
-  "notes": "Public v0.1.1 alpha, tracker ~70%: USA Original (SLUS-01304) verified through logos, intro FMV, title screen, Fowler's hut menu, new-game intro cutscene and gameplay start with HUD help buttons, movement and pause; 99.98% native on the 10,500-frame route, all five CRTEST.DAT overlays statically recompiled (7,740 variants). Bundled OpenBIOS (to gameplay start) plus optional SCPH-5501 retail backend. No game files/BIOS included. Launcher manifest: launcher.json. Untested: Acts 2-3, bosses, mini-games, endings, in-game memory-card save/load, audio by ear; see the coverage & progress tracker."
+  "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "linux", "aot-overlays"],
+  "notes": "Public v0.1.2 alpha for Windows x64 and Linux x86_64, tracker ~70%: USA Original (SLUS-01304) verified through title screen, Fowler's hut menu, intro cutscene and gameplay start with HUD help buttons, movement and pause; 99.98% native on the 10,500-frame route, all five CRTEST.DAT overlays statically recompiled (7,740 variants). Bundled OpenBIOS plus optional SCPH-5501 backend. Linux verified on Xvfb + Mesa llvmpipe software GL (hardware GPU untested); Windows re-verified. No game files/BIOS. Launcher: launcher.json. Untested: Acts 2-3, bosses, mini-games, endings, save/load, audio by ear."
 }

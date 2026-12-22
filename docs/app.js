@@ -244,6 +244,24 @@
     }).join("");
   }
 
+  function renderRunRows(data) {
+    var runs = (data && data.runs) || [];
+    return runs.map(function (r) {
+      var done = r.result === "passed";
+      var mark = done
+        ? '<span class="box-check" aria-hidden="true">' + TICK_SVG + "</span>"
+        : '<span class="box-empty" aria-hidden="true"></span>';
+      return (
+        '<tr class="' + (done ? "row-verified" : "row-untested") + '">' +
+        '<td class="cell-check">' + mark + "</td>" +
+        '<td class="cell-label">' + esc(r.label || r.id || "") + "</td>" +
+        "<td>" + chip(done ? "verified" : "wip", r.platform || "") + "</td>" +
+        '<td class="cell-note">' + esc(r.note || "") + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
   function renderOverlayRows(data) {
     var rows = (data && data.overlays) || [];
     return rows.map(function (o) {
@@ -289,6 +307,7 @@
     "stats": renderStats,
     "tracks": renderTracks,
     "milestone-rows": renderMilestoneRows,
+    "run-rows": renderRunRows,
     "overlay-rows": renderOverlayRows,
     "checksum-rows": renderChecksumRows
   };
