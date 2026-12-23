@@ -45,7 +45,7 @@
     "sha1": "3e5ff2ca9fd62c33817ec909d502137d59bcebe9",
     "sha256": "2564c9fd492a8faaeafc525e0dcd7806669a5bd74fc3f10e17a99761648b4a75",
     "crc32": "342e3904",
-    "chd_note": "Convert .chd dumps to .cue + .bin first (MAME chdman extractcd, or psxrecomp/tools/psx_chd.py with libchdr) before launching or building."
+    "chd_note": "Convert .chd dumps to .cue + .bin before launching or building (MAME chdman extractcd, or psxrecomp/tools/psx_chd.py with libchdr)."
   },
   "bios": [
     {
@@ -54,7 +54,7 @@
       "bundled": true,
       "path": "bios/openbios.bin",
       "license": "MIT (PCSX-Redux, recompiled by psxrecomp)",
-      "verified_route": "cold boot to title, hut menu, intro cutscene and gameplay start (Windows and Linux)"
+      "verified_route": "cold boot, title screen, hut menu, intro cutscene and gameplay start (Windows and Linux)"
     },
     {
       "name": "SCPH-5501",
@@ -63,11 +63,11 @@
       "file": "scph5501.bin",
       "region": "USA v3.0",
       "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
-      "note": "Optional retail backend linked into the release executable; supply your own dump with --bios."
+      "note": "Optional retail backend linked into the release executable. Supply your own dump with --bios."
     }
   ],
   "one_time_prepare": {
-    "needed_for": "source builds only (the release archives are already built)",
+    "needed_for": "source builds only (release archives are already built)",
     "cwd": "repository root",
     "command": [
       "python", "psxrecomp/tools/title.py", "build",
@@ -85,10 +85,10 @@
       "--cmake-arg=-DPSX_SHELLWIN_INTERP=ON"
     ],
     "linux_outputs": ["build/release/ChickenRunRecomp"],
-    "note": "Regenerates game C and the five static CRTEST.DAT overlays from your own disc via aot/overlays.json. Run from a shell (no window opens). On Linux, hide clang 14 or use GCC 12 (see README)."
+    "note": "Regenerates the game C and the five static CRTEST.DAT overlays from your own disc via aot/overlays.json. Run from a shell (no window opens). On Linux, use GCC 12 or a newer Clang (see README)."
   },
   "run": {
-    "cwd": "package root (or repository root for source builds with game.toml and bios/ beside the exe)",
+    "cwd": "package root (or repository root for source builds, with game.toml and bios/ beside the exe)",
     "command": [
       "ChickenRunRecomp.exe", "--no-launcher", "--game", "game.toml",
       "--disc", "<ChickenRun.cue>", "--bios", "bios/openbios.bin"
@@ -115,11 +115,11 @@
   "settings": {
     "file": "settings.toml",
     "relative_to": "executable directory",
-    "note": "Written by the launcher/runtime; keep settings.toml and saves/ when updating."
+    "note": "Written by the launcher/runtime. Keep settings.toml and saves/ when updating."
   },
   "updates": {
     "self_update": false,
-    "note": "Manual updates: download a newer release archive (Windows zip or Linux tar.gz), keep your saves/ and settings.toml."
+    "note": "Manual updates: download a newer release archive (Windows zip or Linux tar.gz) and keep your saves/ and settings.toml."
   },
   "requirements": {
     "os": "Windows x64",

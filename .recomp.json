@@ -36,5 +36,5 @@
     "Testing Linux on hardware GPUs and other distributions"
   ],
   "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "linux", "aot-overlays"],
-  "notes": "Public v0.1.2 alpha for Windows x64 and Linux x86_64, tracker ~70%: USA Original (SLUS-01304) verified through title screen, Fowler's hut menu, intro cutscene and gameplay start with HUD help buttons, movement and pause; 99.98% native on the 10,500-frame route, all five CRTEST.DAT overlays statically recompiled (7,740 variants). Bundled OpenBIOS plus optional SCPH-5501 backend. Linux verified on Xvfb + Mesa llvmpipe software GL (hardware GPU untested); Windows re-verified. No game files/BIOS. Launcher: launcher.json. Untested: Acts 2-3, bosses, mini-games, endings, save/load, audio by ear."
+  "notes": "Public v0.1.2 alpha for Windows x64 and Linux x86_64, about 70% complete. On the USA disc (SLUS-01304), the verified route covers cold boot, title screen, Fowler's hut menu, intro cutscene and gameplay start with HUD help buttons, movement and action inputs at 99.98% native over 10,500 frames; all five CRTEST.DAT overlays are statically recompiled (7,740 variants). OpenBIOS is bundled, SCPH-5501 is optional. Linux was tested only on Xvfb + Mesa llvmpipe. No game files included. Untested: Acts 2-3, bosses, mini-games, endings, save/load, audio by ear."
 }
