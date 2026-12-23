@@ -29,8 +29,12 @@ const require = createRequire(import.meta.url);
 const tracker = require(resolve(docsDir, "app.js"));
 const data = JSON.parse(readFileSync(dataPath, "utf8"));
 
-// Work in LF so Windows checkouts (core.autocrlf) only rewrite real content changes.
-let html = readFileSync(indexPath, "utf8").replace(/\r\n/g, "\n");
+// Work in LF, but remember the checkout's line endings (core.autocrlf=true on
+// Windows produces CRLF) so a no-op run leaves the file byte-identical and a
+// real refresh keeps the file's existing line-ending style.
+const raw = readFileSync(indexPath, "utf8");
+const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+let html = raw.replace(/\r\n/g, "\n");
 let updated = 0;
 let missing = 0;
 
@@ -52,7 +56,9 @@ for (const [name, render] of Object.entries(tracker.BLOCKS)) {
   }
 }
 
-writeFileSync(indexPath, html, "utf8");
+if (updated > 0) {
+  writeFileSync(indexPath, eol === "\r\n" ? html.replace(/\n/g, "\r\n") : html, "utf8");
+}
 console.log(`sync_fallback: ${updated} block(s) refreshed, ${missing} missing marker(s). Source: docs/data/tracker.json`);
 if (missing > 0) {
   process.exit(1);
