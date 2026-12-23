@@ -82,5 +82,5 @@ powershell -ExecutionPolicy Bypass -File tools\verify_windows.ps1 -Cue C:\path\t
 ## Not tested
 
 - Linux: only Debian 12 under Xvfb with Mesa llvmpipe. Hardware GPUs, Wayland, real audio devices and other distributions or glibc versions were not tested.
-- The retail SCPH-5501 backend and the pause menu were not re-run for v0.1.2 and were never run on Linux. The launcher UI was not clicked through on either platform in this release.
+- The retail SCPH-5501 backend and the pause menu were not re-run for v0.1.2 and were never run on Linux. The pause menu was verified on Windows in v0.1.1 with a separate input script (`game_probe1`). The launcher UI was not clicked through on either platform in this release.
 - From v0.1.1, unchanged: Acts 2-3, boss levels, mini-games, endings, full playthroughs, in-game memory-card save/load and audio by ear are untested; overlay coverage is not proven exhaustive.
