@@ -8,13 +8,13 @@
     "stage": "alpha · work in progress",
     "snapshot": "2026-12-22",
     "data_file": "docs/data/tracker.json",
-    "source_note": "Single source of truth for every tracker number and label on this site. Checked milestones are verified in the v0.1.2 alpha on Windows x64 and Linux x86_64 with the USA disc; untested items are not failures, they simply have not been played or measured yet."
+    "source_note": "Tracker data for this site. Checked milestones are verified in the v0.1.2 alpha with the USA disc on Windows x64 and Linux x86_64; untested items have not been played or measured yet."
   },
   "overall": {
     "percent": 70,
     "label": "Completion tracker",
     "summary": "5 of 8 workstreams verified · 3 untested",
-    "note": "Weighted from the workstreams below. Verified workstreams count at their full weight; untested workstreams count as 0% until a verification run actually covers them. No partial credit is guessed, and static overlay coverage is not claimed to be exhaustive."
+    "note": "Weighted from the workstreams below. Verified workstreams count at full weight; untested ones count as 0% until a verification run covers them. Static overlay coverage is not proven exhaustive."
   },
   "stats": [
     {
@@ -27,9 +27,9 @@
     },
     {
       "id": "overlays",
-      "label": "Overlays AOT static",
+      "label": "Overlays recompiled",
       "value": "5/5",
-      "detail": "CRTEST.DAT · shared slot 0x800BAF7C",
+      "detail": "CRTEST.DAT · slot 0x800BAF7C",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -37,7 +37,7 @@
       "id": "variants",
       "label": "Static overlay variants",
       "value": "7,740",
-      "detail": "audited · 6 generated overlay files",
+      "detail": "audited · 6 generated files",
       "state": "verified",
       "state_label": "AUDITED"
     },
@@ -53,7 +53,7 @@
       "id": "native",
       "label": "Native instructions",
       "value": "99.98%",
-      "detail": "10,500-frame route · OpenBIOS · Windows 33.4 s / Linux llvmpipe 613 s",
+      "detail": "10,500-frame route · OpenBIOS · Windows 33.4 s, Linux llvmpipe 613 s",
       "state": "measured",
       "state_label": "MEASURED"
     },
@@ -61,7 +61,7 @@
       "id": "overall",
       "label": "Overall tracker",
       "value": "~70%",
-      "detail": "boot-to-gameplay route verified on Windows + Linux · full game still pending",
+      "detail": "boot-to-gameplay route verified on Windows and Linux · rest of the game pending",
       "state": "wip",
       "state_label": "IN PROGRESS"
     }
@@ -83,7 +83,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "1,224 first-pass JAL seeds → 2,429 dispatch entries across 197 generated C shards."
+      "note": "1,224 first-pass JAL seeds, 2,429 dispatch entries across 197 generated C shards."
     },
     {
       "id": "overlays",
@@ -92,7 +92,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "VID, SUB1, SUB2, SUB4 and DEB from CRTEST.DAT at shared slot 0x800BAF7C · 7,740 audited static variants in 6 files · aot/overlays.json."
+      "note": "VID, SUB1, SUB2, SUB4 and DEB from CRTEST.DAT, all loaded at 0x800BAF7C: 7,740 audited static variants in 6 files. Profile: aot/overlays.json."
     },
     {
       "id": "route",
@@ -101,7 +101,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "OpenBIOS release run, 10,500 frames: 99.98% native guest instructions (3,978,341,158 native / 796,422 interpreted), all overlay dispatches static. Verified on Windows x64 (OpenGL, 33.4 s wall) and Linux x86_64 (Xvfb + Mesa llvmpipe software OpenGL, 613 s wall). Includes the CD-ROM DMA runtime fix (commit 80b80138)."
+      "note": "OpenBIOS run of the 10,500-frame route on Windows x64 (OpenGL, 33.4 s) and Linux x86_64 (Xvfb + Mesa llvmpipe, 613 s): 99.98% native (3,978,341,158 native / 796,422 interpreted), all overlay dispatches static. Includes the CD-ROM DMA fix (commit 80b80138)."
     },
     {
       "id": "retail_bios",
@@ -110,7 +110,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "Separate 3,600-frame capture reached the same title screen at 99.93% native on Windows x64. Optional backend; requires your own SCPH-5501 dump. Not re-run for v0.1.2 or on Linux."
+      "note": "A separate 3,600-frame run on Windows x64 reached the title screen at 99.93% native with your own SCPH-5501 dump. Not re-run for v0.1.2 or on Linux."
     },
     {
       "id": "full_game",
@@ -119,7 +119,7 @@
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Not yet tested. The opening room, menus, intro cutscene and movement are verified on Windows and Linux; the rest of the game has not been walked, including the mini-game overlays (egg catch, catapult, seesaw, crate engine, dog chase, …)."
+      "note": "The opening room, menus, intro cutscene and movement are verified on Windows and Linux. The rest of the game, including the mini-game overlays (egg catch, catapult, seesaw, crate engine, dog chase and others), has not been played."
     },
     {
       "id": "memcard",
@@ -128,7 +128,7 @@
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Boot-time card probe is reached and settings persist beside the executable; saving and loading inside the game is untested."
+      "note": "The boot-time card probe runs and settings persist beside the executable; saving and loading inside the game is untested."
     },
     {
       "id": "audio",
@@ -137,13 +137,13 @@
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Audio is present and non-silent at boot; music/voice mixing and XA streaming have not been verified by ear across the game."
+      "note": "Output is non-silent at boot; music, voice and XA mixing have not been checked by ear."
     }
   ],
   "milestones": [
     {
       "id": "disc_analysis",
-      "label": "Disc analysis — hashes, ISO9660, SYSTEM.CNF, boot EXE",
+      "label": "Disc analysis: hashes, ISO9660, SYSTEM.CNF, boot EXE",
       "state": "verified",
       "note": "Track 01 SHA-1 3e5ff2ca9fd62c33817ec909d502137d59bcebe9 · SLUS_013.04, 620,544 bytes, entry 0x8008783C"
     },
@@ -155,7 +155,7 @@
     },
     {
       "id": "overlays",
-      "label": "Five CRTEST.DAT overlays located, extracted and statically recompiled",
+      "label": "Five CRTEST.DAT overlays extracted and statically recompiled",
       "state": "verified",
       "note": "5/5 at 0x800BAF7C · 7,740 audited static variants in 6 files"
     },
@@ -163,91 +163,91 @@
       "id": "cd_dma",
       "label": "CD-ROM DMA runtime fix (in-flight transfer latch)",
       "state": "verified",
-      "note": "psxrecomp fork commit 80b80138 · branch chickenrun-cd-dma"
+      "note": "psxrecomp fork commit 80b80138, branch chickenrun-cd-dma"
     },
     {
       "id": "cold_boot",
       "label": "Cold boot, studio logos and intro FMV",
       "state": "verified",
-      "note": "OpenBIOS verified through to gameplay · retail SCPH-5501 verified to the title screen"
+      "note": "OpenBIOS verified through to gameplay; retail SCPH-5501 verified to the title screen"
     },
     {
       "id": "title",
-      "label": "Title screen — Start Game / Load Game",
+      "label": "Title screen: Start Game / Load Game",
       "state": "verified",
-      "note": "Reached under OpenBIOS and the retail SCPH-5501 backend"
+      "note": "Reached with OpenBIOS and with the retail SCPH-5501 backend"
     },
     {
       "id": "hut_menu",
       "label": "Fowler's hut main menu",
       "state": "verified",
-      "note": "Entered from the title via START · CROSS on the Door begins a new game"
+      "note": "Entered from the title with START; CROSS on the Door begins a new game"
     },
     {
       "id": "intro_cutscene",
-      "label": "New-game intro cutscene — Ginger and Mac",
+      "label": "New-game intro cutscene (Ginger and Mac)",
       "state": "verified",
       "note": "On-screen dialogue: the butter knife, broken shears and wire-cutter plan"
     },
     {
       "id": "gameplay_start",
-      "label": "Gameplay start — HUD help buttons, movement, pause menu",
+      "label": "Gameplay start: HUD help buttons, movement, pause menu",
       "state": "verified",
-      "note": "Jump / Action / Inventory help overlay · movement and action inputs · pause: Return to Game, Quit Game, volume, vibration"
+      "note": "Jump / Action / Inventory help overlay · movement and action inputs · pause menu (Windows, v0.1.1): Return to Game, Quit Game, volume, vibration"
     },
     {
       "id": "route_native",
-      "label": "99.98% native guest instructions on the 10,500-frame verified route (Windows + Linux)",
+      "label": "99.98% native instructions on the 10,500-frame route (Windows and Linux)",
       "state": "verified",
-      "note": "3,978,341,158 native / 796,422 interpreted · all 5 overlay dispatches static · OpenBIOS · Windows 33.4 s wall · Linux llvmpipe 613 s wall"
+      "note": "3,978,341,158 native / 796,422 interpreted · all 5 overlay dispatches static · OpenBIOS · 33.4 s Windows, 613 s Linux llvmpipe"
     },
     {
       "id": "linux_verified",
-      "label": "Linux x86_64 release build verified on Xvfb + Mesa llvmpipe software OpenGL",
+      "label": "Linux x86_64 release build verified (Xvfb + Mesa llvmpipe)",
       "state": "verified",
-      "note": "Debian 12, GCC 12.2, glibc 2.36 · 10,500-frame OpenBIOS route: 3,978,341,158 native / 796,422 interpreted (99.980%) · 76 frames at 960x720 · 14/76 PNGs byte-identical to Windows, 62/76 differ only in scattered pixels (mean abs diff ≤1.01/255, worst single pixel 70/255); visually identical · hardware GPU untested"
+      "note": "Debian 12, GCC 12.2, glibc 2.36, clean extraction · 76 frames at 960x720 match the Windows run (14 byte-identical; 62 differ only in scattered pixels, mean abs diff ≤1.01/255, worst single pixel 70/255) · hardware GPU untested"
     },
     {
       "id": "windows_v012",
       "label": "Windows x64 v0.1.2 release build re-verified",
       "state": "verified",
-      "note": "Rebuilt exe · same instruction counts · 76 captured frames byte-identical to the v0.1.1 baseline"
+      "note": "Rebuilt exe · same instruction counts · 76 frames byte-identical to the v0.1.1 baseline"
     },
     {
       "id": "acts_2_3",
       "label": "Acts 2–3 and boss levels",
       "state": "untested",
-      "note": "Untested — not yet played in a verification run"
+      "note": "Not yet played in a verification run"
     },
     {
       "id": "minigames",
       "label": "Mini-games (egg catch, catapult, seesaw, crate engine, dog chase, …)",
       "state": "untested",
-      "note": "Untested — overlay code is linked, the routes have not been walked yet"
+      "note": "Overlay code is linked, but the routes have not been walked"
     },
     {
       "id": "endings",
       "label": "Endings and full playthrough",
       "state": "untested",
-      "note": "Untested — no complete run yet"
+      "note": "No complete playthrough yet"
     },
     {
       "id": "memcard",
       "label": "In-game memory-card save / load",
       "state": "untested",
-      "note": "Untested — only the boot-time card probe has run"
+      "note": "Only the boot-time card probe has run"
     },
     {
       "id": "audio",
-      "label": "Audio by ear — music, voice and XA mixing",
+      "label": "Audio by ear: music, voice and XA mixing",
       "state": "untested",
-      "note": "Untested — captured WAV output is non-silent on Windows and Linux but has not been verified by ear"
+      "note": "Captured WAV output is non-silent on Windows and Linux, but it has not been checked by ear"
     },
     {
       "id": "two_player",
       "label": "Two-player paths",
       "state": "untested",
-      "note": "Untested — not covered by the verified route"
+      "note": "Not covered by the verified route"
     }
   ],
   "overlays": [
@@ -262,7 +262,7 @@
       "load_base": "0x800BAF7C",
       "crc32": "f60482cc",
       "state": "verified",
-      "state_label": "AOT STATIC"
+      "state_label": "STATIC"
     },
     {
       "slot": 1,
@@ -275,7 +275,7 @@
       "load_base": "0x800BAF7C",
       "crc32": "8b063db3",
       "state": "verified",
-      "state_label": "AOT STATIC"
+      "state_label": "STATIC"
     },
     {
       "slot": 2,
@@ -288,7 +288,7 @@
       "load_base": "0x800BAF7C",
       "crc32": "0d6ab2e1",
       "state": "verified",
-      "state_label": "AOT STATIC"
+      "state_label": "STATIC"
     },
     {
       "slot": 3,
@@ -301,7 +301,7 @@
       "load_base": "0x800BAF7C",
       "crc32": "1f880ce5",
       "state": "verified",
-      "state_label": "AOT STATIC"
+      "state_label": "STATIC"
     },
     {
       "slot": 4,
@@ -314,7 +314,7 @@
       "load_base": "0x800BAF7C",
       "crc32": "787b634e",
       "state": "verified",
-      "state_label": "AOT STATIC"
+      "state_label": "STATIC"
     }
   ],
   "checksums": [
@@ -393,7 +393,7 @@
       "native_pct": "99.980%",
       "wall_s": 33.4,
       "result": "passed",
-      "note": "clean_playthrough: title (3300) → Fowler's hut (3900) → intro cutscene → gameplay HUD (8000) → movement and action inputs (8600-10000) · 76 frames at 960x720 · WAV 125.02 s non-silent"
+      "note": "clean_playthrough route: title (3300), Fowler's hut (3900), intro cutscene, gameplay HUD (8000), movement and action inputs (8600-10000) · 76 frames at 960x720 · 125.02 s non-silent WAV"
     },
     {
       "id": "linux-v0.1.2",
@@ -408,7 +408,7 @@
       "native_pct": "99.980%",
       "wall_s": "613",
       "result": "passed",
-      "note": "Debian 12, GCC 12.2, glibc 2.36 · clean env + clean extraction · same route and counts as Windows · 76 frames at 960x720, 14/76 PNGs byte-identical to Windows, 62/76 differ only in scattered pixels (mean abs diff ≤1.01/255, worst single pixel 70/255); visually identical · WAV 125.02 s non-silent; hardware GPU, pause menu and SCPH-5501 not re-run"
+      "note": "Clean Debian 12 environment and extraction · same route and counts as Windows · 76 frames at 960x720: 14 byte-identical to Windows, 62 differ only in scattered pixels (mean abs diff ≤1.01/255, worst single pixel 70/255) · 125.02 s non-silent WAV · hardware GPU, pause menu and SCPH-5501 not re-run"
     },
     {
       "id": "windows-v0.1.2",
@@ -423,7 +423,7 @@
       "native_pct": "99.980%",
       "wall_s": 60.5,
       "result": "passed",
-      "note": "Rebuilt v0.1.2 exe · same instruction counts as v0.1.1 · 76 captured frames byte-identical to the v0.1.1 baseline · clean-folder zip smoke test passed"
+      "note": "Rebuilt v0.1.2 exe · same instruction counts · 76 frames byte-identical to the v0.1.1 baseline · clean-folder smoke test passed"
     }
   ]
 }
